@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { MessageCircle, X } from 'lucide-react'
+import { Coffee, MessageCircle, X } from 'lucide-react'
 import { siteData, type ProductItem } from '../data/siteData'
 
 interface ProductModalProps {
@@ -7,97 +7,127 @@ interface ProductModalProps {
   onClose: () => void
 }
 
+function FlavorMeter({ label, level }: { label: string; level: number }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span className="text-xs font-medium text-muted w-20">{label}</span>
+      <div className="flex flex-1 items-center gap-1.5">
+        {Array.from({ length: 5 }).map((_, idx) => (
+          <span
+            key={idx}
+            className={`h-1.5 flex-1 rounded-full ${
+              idx < level ? 'bg-sapphire' : 'bg-sapphire/15'
+            }`}
+          />
+        ))}
+      </div>
+      <span className="text-[11px] font-semibold text-sapphire w-6 text-right">{level}/5</span>
+    </div>
+  )
+}
+
 export function ProductModal({ product, onClose }: ProductModalProps) {
   useEffect(() => {
     if (!product) return
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
     }
-
-    document.addEventListener('keydown', handleKeyDown)
-    const previousOverflow = document.body.style.overflow
+    document.addEventListener('keydown', onKeyDown)
+    const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-
     return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = prevOverflow
     }
   }, [product, onClose])
 
   if (!product) return null
 
-  const whatsappText = encodeURIComponent(
-    `Hi Daimen! I'm interested in ${product.name} (${product.weight}). Please share details.`,
-  )
-  const whatsappUrl = `https://wa.me/${siteData.brand.whatsappNumber}?text=${whatsappText}`
+  const whatsappHref = `https://wa.me/${siteData.brand.whatsappNumber}?text=${encodeURIComponent(
+    `Hi Daimen! I would like to enquire about ${product.name} (${product.weight}).`,
+  )}`
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-sapphire-deep/70 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="product-modal-title"
+      aria-labelledby="tasting-sheet-title"
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative w-full max-w-2xl overflow-hidden rounded-3xl bg-cream text-ink neo-border neo-shadow-lg"
+        className="animate-sheet-in relative w-full max-w-3xl overflow-hidden rounded-[2rem] bg-ivory shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-cream transition hover:bg-coral cursor-pointer"
-          aria-label="Close product preview"
+          className="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-sapphire shadow-sm transition hover:bg-sapphire hover:text-ivory cursor-pointer"
+          aria-label="Close tasting sheet"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2">
-          <div
-            className="flex aspect-square items-center justify-center p-6 spiral-bg border-b-2 sm:border-b-0 sm:border-r-2 border-ink"
-            style={{ backgroundColor: product.cardBg }}
-          >
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          <div className="md:col-span-5 relative aspect-square md:aspect-auto bg-[#f7f4ec]">
             <img
               src={product.image}
               alt={product.name}
-              className="h-full w-full rounded-2xl object-cover border-2 border-ink bg-[#f7f4ec] shadow-lg"
+              className="h-full w-full object-cover"
             />
           </div>
 
-          <div className="flex flex-col justify-between p-6 sm:p-7">
+          <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <span className="inline-flex items-center rounded-full bg-brand-blue text-cream px-3 py-1 text-[10px] font-black tracking-[0.18em] uppercase">
-                DAIMEN · SAMPLE
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold tracking-[0.16em] text-cardamom uppercase">
+                  Tasting Sheet · {product.category}
+                </span>
+              </div>
+
               <h3
-                id="product-modal-title"
-                className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-ink leading-tight"
+                id="tasting-sheet-title"
+                className="mt-2 font-serif text-3xl font-semibold text-sapphire leading-tight"
               >
                 {product.name}
               </h3>
-              <p className="mt-1 text-sm font-bold text-coral">{product.tagline}</p>
 
-              <p className="mt-4 text-sm text-ink/80 leading-relaxed">{product.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{product.description}</p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold neo-border">
-                  Net wt: {product.weight}
+              {/* Unique Flavour Profile Meters */}
+              <div className="mt-6 rounded-2xl bg-linen/70 p-4 space-y-2.5">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-sapphire uppercase mb-2">
+                  Flavour Profile
+                </p>
+                <FlavorMeter label="Crunch" level={product.profile.crunch} />
+                <FlavorMeter label="Spice" level={product.profile.spice} />
+                <FlavorMeter label="Richness" level={product.profile.richness} />
+              </div>
+
+              {/* Best Pairing Callout */}
+              <div className="mt-4 flex items-center gap-2.5 text-xs text-charcoal/85">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-soft text-sapphire">
+                  <Coffee className="h-3.5 w-3.5" />
                 </span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold neo-border">
-                  {product.dietary === 'veg' ? '100% Vegetarian' : 'Contains Egg'}
+                <span>
+                  <strong className="font-semibold text-sapphire">Best enjoyed with:</strong>{' '}
+                  {product.bestWith}
                 </span>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-2.5">
+            <div className="mt-6 pt-5 border-t border-sapphire/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-muted">
+                <span>{product.weight}</span>
+                <span>·</span>
+                <span>{product.dietary === 'veg' ? '100% Vegetarian' : 'Contains Egg'}</span>
+              </div>
+
               <a
-                href={whatsappUrl}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-ink px-5 py-3 text-sm font-extrabold neo-border neo-shadow-sm neo-press"
+                className="inline-flex items-center gap-2 rounded-full bg-cardamom text-ivory px-5 py-2.5 text-xs font-semibold transition hover:bg-sapphire"
               >
                 <MessageCircle className="h-4 w-4" />
                 Enquire on WhatsApp

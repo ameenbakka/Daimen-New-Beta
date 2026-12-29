@@ -1,29 +1,27 @@
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
-import { StorySection } from './components/StorySection'
-import { ProductsSection } from './components/ProductsSection'
-import { PromiseSection } from './components/PromiseSection'
-import { ReelsSection } from './components/ReelsSection'
-import { ReviewsSection } from './components/ReviewsSection'
-import { StoreLocatorSection } from './components/StoreLocatorSection'
-import { ContactFooter } from './components/ContactFooter'
-import { WhatsAppFloat } from './components/WhatsAppFloat'
+import { OriginSection } from './components/OriginSection'
+import { CollectionSection } from './components/CollectionSection'
+import { FlavourPairingSection } from './components/FlavourPairingSection'
+import { CraftStandardsSection } from './components/CraftStandardsSection'
+import { TestimonialsSection } from './components/TestimonialsSection'
+import { StockistsEnquirySection } from './components/StockistsEnquirySection'
+import { Footer } from './components/Footer'
 
 export function App() {
   return (
-    <div className="min-h-screen w-full bg-cream text-ink">
+    <div className="min-h-screen w-full bg-ivory text-charcoal">
       <Navbar />
       <main>
         <HeroSection />
-        <StorySection />
-        <ProductsSection />
-        <PromiseSection />
-        <ReelsSection />
-        <ReviewsSection />
-        <StoreLocatorSection />
+        <OriginSection />
+        <CollectionSection />
+        <FlavourPairingSection />
+        <CraftStandardsSection />
+        <TestimonialsSection />
+        <StockistsEnquirySection />
       </main>
-      <ContactFooter />
-      <WhatsAppFloat />
+      <Footer />
     </div>
   )
 }

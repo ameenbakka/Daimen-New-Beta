@@ -1,34 +1,20 @@
 import daimenLogo from '../assets/daimen-logo.png'
 
 interface DaimenLogoProps {
-  variant?: 'header' | 'hero' | 'footer' | 'badge'
+  variant?: 'nav' | 'crest' | 'footer'
   className?: string
 }
 
-export function DaimenLogo({ variant = 'header', className = '' }: DaimenLogoProps) {
-  if (variant === 'hero') {
+export function DaimenLogo({ variant = 'nav', className = '' }: DaimenLogoProps) {
+  if (variant === 'crest') {
     return (
       <div
-        className={`inline-flex items-center justify-center rounded-3xl bg-white p-3.5 sm:p-4 neo-border neo-shadow ${className}`}
+        className={`inline-flex flex-col items-center rounded-3xl bg-white p-3 sm:p-4 shadow-xl ring-1 ring-sapphire/10 ${className}`}
       >
         <img
           src={daimenLogo}
           alt="Daimen — Crafted to Be Rare. A Taste Worth Discovering."
-          className="h-auto w-[210px] sm:w-[260px] object-contain"
-        />
-      </div>
-    )
-  }
-
-  if (variant === 'badge') {
-    return (
-      <div
-        className={`inline-flex items-center justify-center rounded-2xl bg-white p-2 neo-border neo-shadow-sm ${className}`}
-      >
-        <img
-          src={daimenLogo}
-          alt="Daimen logo"
-          className="h-12 w-auto object-contain"
+          className="h-auto w-[132px] sm:w-[146px] object-contain"
         />
       </div>
     )
@@ -37,26 +23,18 @@ export function DaimenLogo({ variant = 'header', className = '' }: DaimenLogoPro
   if (variant === 'footer') {
     return (
       <div
-        className={`inline-flex items-center rounded-xl bg-white px-2.5 py-1.5 border border-cream/20 ${className}`}
+        className={`inline-flex items-center rounded-2xl bg-white px-3 py-2 shadow-sm ${className}`}
       >
-        <img
-          src={daimenLogo}
-          alt="Daimen"
-          className="h-9 w-auto object-contain"
-        />
+        <img src={daimenLogo} alt="Daimen" className="h-11 w-auto object-contain" />
       </div>
     )
   }
 
   return (
     <div
-      className={`inline-flex items-center rounded-xl bg-white px-2.5 py-1 border border-white/20 shadow-sm ${className}`}
+      className={`inline-flex items-center gap-2.5 rounded-2xl bg-white px-2.5 py-1 ring-1 ring-sapphire/10 shadow-sm ${className}`}
     >
-      <img
-        src={daimenLogo}
-        alt="Daimen"
-        className="h-8 sm:h-9 w-auto object-contain"
-      />
+      <img src={daimenLogo} alt="Daimen" className="h-8 sm:h-9 w-auto object-contain" />
     </div>
   )
 }

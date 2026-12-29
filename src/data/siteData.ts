@@ -5,419 +5,362 @@ import achappamImg from '../assets/product-achappam.jpg'
 import keralaMixtureImg from '../assets/product-kerala-mixture.jpg'
 import pakkavadaImg from '../assets/product-pakkavada.jpg'
 
+export type ProductCategory = 'All' | 'Savoury Crunch' | 'Sweet Classics' | 'Roasted Nuts'
+
 export interface ProductItem {
   id: string
   name: string
-  tagline: string
+  category: Exclude<ProductCategory, 'All'>
+  subtitle: string
   weight: string
   dietary: 'veg' | 'egg'
-  cardBg: string
   image: string
   description: string
-  sampleNote?: string
+  tastingNotes: string[]
+  bestWith: string
+  profile: {
+    crunch: number // 1-5
+    spice: number // 1-5
+    richness: number // 1-5
+  }
+  badge?: string
 }
 
-export interface PromiseItem {
-  number: string
+export interface CraftStep {
+  step: string
   title: string
-  description: string
-  dotColor: string
+  detail: string
+  metric: string
 }
 
-export interface ReelItem {
+export interface MoodPairing {
   id: string
-  title: string
-  caption: string
-  duration: string
-  image: string
-  url: string
+  mood: string
+  timeLabel: string
+  headline: string
+  description: string
+  drinkMatch: string
+  productId: string
+  whyItWorks: string
 }
 
-export interface ReviewItem {
+export interface TestimonialItem {
   id: string
   name: string
-  location: string
-  rating: number
+  role: string
+  city: string
+  productTried: string
   quote: string
-  avatarColor: string
 }
 
-export interface CityEntry {
-  name: string
-  shops: string
-  region: 'kerala' | 'neighbour' | 'international'
+export interface StockistEntry {
+  city: string
+  region: 'Kerala' | 'South India' | 'Coming Soon'
+  status: string
+  outlets: string
 }
 
 /**
- * CENTRALIZED SITE DATA
- * ---------------------
- * Update your brand story, products, reviews, store locations, and contact
- * details in this single file whenever your final content is ready.
+ * DAIMEN CENTRALIZED CONTENT
+ * --------------------------
+ * Replace sample products, stories, pairings, stockists, and contact details
+ * inside this single file whenever your final content is ready.
  */
 export const siteData = {
   brand: {
     name: 'Daimen',
+    fullName: 'Daimen Foods',
     tagline: 'Crafted to Be Rare. A Taste Worth Discovering.',
-    companyName: 'Daimen Foods',
-    establishedYear: 'EST. 2024',
-    originCity: 'Kerala',
-    heroBadge: 'CRAFTED WITH PASSION · DAIMEN FOODS',
-    heroHeadlineLead: 'Taste Craft',
-    heroHeadlineAccent: 'worth discovering.',
-    heroSubtitle:
-      'Small-batch flavour crafted for everyday cravings — honest ingredients, unforgettable crunch, and zero shortcuts.',
-    purityCallouts: [
-      'NO MAIDA',
-      'NO ARTIFICIAL COLOUR',
-      'NO ADDED PRESERVATIVES',
-    ],
-    whatsappNumber: '919800000000', // Replace with your actual WhatsApp number (with country code, no +)
-    whatsappPrefill: 'Hi Daimen! I would like to know more about your products.',
+    location: 'Kerala, India',
+    whatsappNumber: '919800000000', // Update with real WhatsApp number (no + sign)
+    whatsappGreeting: 'Hi Daimen! I would love to know more about your products.',
     email: 'hello@daimenfoods.com',
     phone: '+91 98000 00000',
-    website: 'daimenfoods.com',
-    address: 'Daimen Foods, Kerala, India',
-    mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125432.6836220144!2d76.578916!3d10.78673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba86dfa087d31ad%3A0xf542d6eb7a870a56!2sPalakkad%2C%20Kerala!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
-    social: {
-      instagram: 'https://instagram.com/',
-      facebook: 'https://facebook.com/',
-      youtube: 'https://youtube.com/',
-    },
+    salesEmail: 'sales@daimenfoods.com',
+    instagram: 'https://instagram.com/',
+    mapUrl: 'https://maps.google.com/?q=Kerala,India',
   },
 
   navLinks: [
-    { label: 'Home', href: '#hero' },
-    { label: 'Our Story', href: '#story' },
-    { label: 'Products', href: '#products' },
-    { label: 'The Promise', href: '#promise' },
-    { label: 'Highlights', href: '#reels' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Find Us', href: '#store-locator' },
-    { label: "Let's Talk", href: '#contact' },
+    { label: 'Our Craft', href: '#craft' },
+    { label: 'Collection', href: '#collection' },
+    { label: 'Pairing Guide', href: '#pairing' },
+    { label: 'Standards', href: '#standards' },
+    { label: 'Voices', href: '#voices' },
+    { label: 'Stockists', href: '#stockists' },
   ],
 
-  story: {
-    eyebrow: 'OUR STORY',
-    headlineBefore: 'Honest flavour,',
-    headlineAccent: 'crafted rare',
-    headlineAfter: 'every single batch.',
-    paragraphs: [
-      'Daimen started with one simple belief: food deserves real ingredients, careful craft, and bold flavour you actually remember. Every recipe is thoughtfully tested so each bite delivers freshness you can taste immediately.',
-      'This is sample brand copy — swap in your founding journey, milestones, and kitchen story anytime directly inside src/data/siteData.ts.',
-    ],
-    stats: [
-      { value: '100%', label: 'QUALITY CHECKED' },
-      { value: '6+', label: 'SAMPLE PRODUCTS' },
-      { value: '1', label: 'SIGNATURE CRAFT' },
+  hero: {
+    eyebrow: 'Artisanal Food House · Kerala',
+    headlineLine1: 'Crafted to be rare.',
+    headlineLine2: 'A taste worth discovering.',
+    description:
+      'Small-batch savoury classics and roasted delicacies made with honest ingredients, patient preparation, and flavours designed to linger long after the last bite.',
+    primaryCta: 'Explore the Collection',
+    secondaryCta: 'Find Your Pairing',
+    pillars: [
+      { label: 'Small-Batch', detail: 'Freshly prepared in controlled runs' },
+      { label: 'Clean Label', detail: 'No artificial colours or fillers' },
+      { label: 'Sealed Aroma', detail: 'Locked in for peak crispness' },
     ],
   },
 
-  productsHeading: {
-    eyebrow: 'DISCOVER OUR RANGE WITH',
-    headlineHighlight: 'NO',
-    headlineRest: 'shortcuts. All the flavour.',
-    blurb:
-      'Six sample creations to preview your catalogue layout. Replace product names, photos, weights, and descriptions whenever your real lineup is ready.',
+  valuesRibbon: [
+    'Small-Batch Craft',
+    'Whole Honest Ingredients',
+    'Balanced House Spices',
+    'Zero Artificial Colours',
+    'Aroma-Lock Packaging',
+    'Thoughtful Gifting',
+  ],
+
+  origin: {
+    eyebrow: 'Philosophy & Craft',
+    quote: 'Good food satisfies hunger. Rare craft turns an ordinary evening into a ritual worth repeating.',
+    body: 'At Daimen, we focus on clarity of flavour over loud gimmicks. Every sample recipe in this preview reflects our approach — sourcing clean produce, tuning spice ratios with care, and packing right when the aroma peaks. Replace this narrative with your real founding story inside src/data/siteData.ts.',
+    steps: [
+      {
+        step: '01',
+        title: 'Thoughtful Sourcing',
+        detail:
+          'We begin with whole spices, fresh produce, and pantry staples chosen for natural aroma and texture rather than uniform shortcuts.',
+        metric: 'Ingredient-first',
+      },
+      {
+        step: '02',
+        title: 'Measured Small Batches',
+        detail:
+          'Roasting, shaping, and seasoning happen in carefully watched batches so heat, salt, and spice balance stay true every time.',
+        metric: 'Consistent craft',
+      },
+      {
+        step: '03',
+        title: 'Peak-Fresh Sealing',
+        detail:
+          'Packs are cooled and sealed promptly to preserve natural crunch and fresh-kitchen fragrance until you open the first bite.',
+        metric: 'Aroma locked',
+      },
+    ] satisfies CraftStep[],
   },
+
+  categories: ['All', 'Savoury Crunch', 'Sweet Classics', 'Roasted Nuts'] satisfies ProductCategory[],
 
   products: [
     {
       id: 'butter-murukku',
       name: 'Butter Murukku',
-      tagline: 'Crisp buttery melt',
+      category: 'Savoury Crunch',
+      subtitle: 'Delicate golden spirals with cultured butter warmth',
       weight: '150 g',
       dietary: 'veg',
-      cardBg: '#39b54a',
       image: butterMurukkuImg,
       description:
-        'Sample product description: Light, airy golden rice spirals whipped with rich butter for an effortless melt-in-the-mouth crunch.',
+        'Sample description: Light, airy rice spirals gently enriched with butter for a crisp initial snap and soft melt-away finish.',
+      tastingNotes: ['Buttery', 'Airy Crisp', 'Mild'],
+      bestWith: 'Hot cardamom tea or filter coffee',
+      profile: { crunch: 5, spice: 1, richness: 4 },
+      badge: 'House Favourite',
     },
     {
       id: 'banana-chips',
       name: 'Spicy Banana Chips',
-      tagline: 'Thin, bold & zesty',
+      category: 'Savoury Crunch',
+      subtitle: 'Wafer-thin plantain crisps with gentle red chilli heat',
       weight: '175 g',
       dietary: 'veg',
-      cardBg: '#f5b700',
       image: bananaChipsImg,
       description:
-        'Sample product description: Crisp wafer-thin plantain rounds kissed with warm red chilli and sea salt.',
+        'Sample description: Thinly sliced golden plantain cooked crisp and finished with warm spice dusting and sea salt.',
+      tastingNotes: ['Zesty', 'Golden Crisp', 'Peppery'],
+      bestWith: 'Iced lime soda or plain black tea',
+      profile: { crunch: 5, spice: 3, richness: 2 },
+      badge: 'New Drop',
     },
     {
       id: 'masala-cashews',
       name: 'Roasted Masala Cashews',
-      tagline: 'Spiced golden roast',
+      category: 'Roasted Nuts',
+      subtitle: 'Whole golden cashews tumbled in warm house masala',
       weight: '100 g',
       dietary: 'veg',
-      cardBg: '#e94b4b',
       image: masalaCashewsImg,
       description:
-        'Sample product description: Whole crunchy cashews slow-roasted and tossed in our signature warming spice blend.',
+        'Sample description: Hand-graded whole cashews slow-roasted to bring out their natural sweetness, coated lightly in aromatic roasted spices.',
+      tastingNotes: ['Nutty', 'Warm Spice', 'Savory'],
+      bestWith: 'Evening gatherings & festive gifting hampers',
+      profile: { crunch: 4, spice: 4, richness: 5 },
+      badge: 'Gift Worthy',
     },
     {
       id: 'sweet-achappam',
       name: 'Classic Achappam',
-      tagline: 'Light floral crunch',
+      category: 'Sweet Classics',
+      subtitle: 'Lace-patterned rose cookies touched with black sesame',
       weight: '150 g',
       dietary: 'egg',
-      cardBg: '#0ea5e9',
       image: achappamImg,
       description:
-        'Sample product description: Traditional golden rose cookies dusted with sesame seeds for an irresistible tea-time bite.',
+        'Sample description: Nostalgic floral crisps crafted with balanced sweetness and toasted sesame notes for slow afternoon tea.',
+      tastingNotes: ['Light Sweet', 'Toasted Sesame', 'Delicate'],
+      bestWith: 'Warm ginger tea or milk coffee',
+      profile: { crunch: 5, spice: 1, richness: 3 },
     },
     {
       id: 'kerala-mixture',
       name: 'Signature Mixture',
-      tagline: 'Crunchy tea-time classic',
+      category: 'Savoury Crunch',
+      subtitle: 'Layered blend of fine sev, peanuts & crisp curry leaves',
       weight: '200 g',
       dietary: 'veg',
-      cardBg: '#f97316',
       image: keralaMixtureImg,
       description:
-        'Sample product description: A vibrant medley of crispy sev, roasted peanuts, spiced boondi, and fragrant curry leaves.',
+        'Sample description: A textured savoury medley uniting crispy boondi, roasted peanuts, fine sev, and aromatic fried curry leaves.',
+      tastingNotes: ['Aromatic', 'Layered Crunch', 'Spiced'],
+      bestWith: 'Rainy-day chai & shared conversations',
+      profile: { crunch: 5, spice: 3, richness: 4 },
     },
     {
       id: 'garlic-pakkavada',
       name: 'Garlic Pakkavada',
-      tagline: 'Savory ribbon snap',
+      category: 'Savoury Crunch',
+      subtitle: 'Ribbed crisp strips infused with roasted garlic aroma',
       weight: '150 g',
       dietary: 'veg',
-      cardBg: '#ec4899',
       image: pakkavadaImg,
       description:
-        'Sample product description: Crispy flat ribbed strips infused with roasted garlic aroma and balanced spice.',
+        'Sample description: Bold golden ribbons delivering an unmistakable savoury snap and lingering roasted garlic warmth.',
+      tastingNotes: ['Garlicky', 'Firm Snap', 'Savory'],
+      bestWith: 'Evening drinks & weekend movie bowls',
+      profile: { crunch: 5, spice: 3, richness: 3 },
     },
   ] satisfies ProductItem[],
 
-  promiseHeading: {
-    eyebrow: 'THE DAIMEN PROMISE',
-    headline: 'Five things we refuse to compromise on.',
+  moodPairings: [
+    {
+      id: 'chai',
+      mood: 'Evening Chai',
+      timeLabel: '5:00 PM Ritual',
+      headline: 'Soft butter warmth meets spiced milk tea.',
+      description:
+        'A cup of fragrant cardamom tea calls for a delicate crunch that complements rather than overpowers the brew.',
+      drinkMatch: 'Cardamom Masala Chai',
+      productId: 'butter-murukku',
+      whyItWorks:
+        'The subtle butter richness rounds off brisk tea tannins while keeping every sip bright and comforting.',
+    },
+    {
+      id: 'movie',
+      mood: 'Movie Night',
+      timeLabel: '9:00 PM Craving',
+      headline: 'Bold texture and savoury garlic punch.',
+      description:
+        'Skip bland packaged puffs — pour a crisp sharing bowl with layered spice and a clean roasted finish.',
+      drinkMatch: 'Chilled Citrus Fizz',
+      productId: 'garlic-pakkavada',
+      whyItWorks:
+        'The firm snap and roasted garlic note stay exciting bite after bite alongside bright citrus refreshment.',
+    },
+    {
+      id: 'gifting',
+      mood: 'Thoughtful Gifting',
+      timeLabel: 'Celebrations & Hosts',
+      headline: 'Whole roasted cashews that feel unmistakably premium.',
+      description:
+        'Whether visiting family or building a festive hamper, elevated whole-nut classics always stand out.',
+      drinkMatch: 'Dark Roast Coffee / Sparkling Tea',
+      productId: 'masala-cashews',
+      whyItWorks:
+        'Creamy whole kernels dusted in warm house masala deliver an instant gourmet first impression.',
+    },
+    {
+      id: 'desk',
+      mood: 'Mid-Day Break',
+      timeLabel: '3:30 PM Reset',
+      headline: 'Light sweetness with a crisp nostalgic pause.',
+      description:
+        'When the afternoon slump arrives, a delicate sesame-kissed crunch lifts the mood without feeling heavy.',
+      drinkMatch: 'Warm Ginger Black Tea',
+      productId: 'sweet-achappam',
+      whyItWorks:
+        'Airy lace-thin sweetness pairs cleanly with spiced black tea for a quick five-minute reset.',
+    },
+  ] satisfies MoodPairing[],
+
+  standards: {
+    eyebrow: 'Why Daimen Feels Different',
+    headline: 'Built around substance, not noise.',
+    featureCard: {
+      tag: 'Crafted in Small Runs',
+      title: 'Tasted before it ever leaves the table.',
+      description:
+        'Rather than chasing volume, we protect flavour clarity through disciplined preparation, clean storage, and aroma-sealed packs.',
+      image: keralaMixtureImg,
+    },
+    greenCard: {
+      stat: '0%',
+      title: 'Artificial Colours',
+      description: 'Every golden hue comes naturally from real spices, grains, and attentive roasting.',
+    },
+    goldCard: {
+      stat: '100%',
+      title: 'Honest Pantry Staples',
+      description: 'Simple, recognizable ingredients selected for taste you can feel confident sharing.',
+    },
+    lightCard: {
+      title: 'Ready for Retail & Gifting',
+      description:
+        'Designed for neighbourhood shelves, specialty cafés, and custom festive hampers across India.',
+    },
   },
 
-  promises: [
+  testimonials: [
     {
-      number: '01',
-      title: 'Careful Sourcing',
-      description:
-        'Hand-picked raw ingredients selected for aroma, natural taste, and consistent batch quality.',
-      dotColor: '#e94b4b',
-    },
-    {
-      number: '02',
-      title: 'Purity First',
-      description:
-        'Clean recipes crafted without artificial colours, shortcuts, or unnecessary fillers.',
-      dotColor: '#feca07',
-    },
-    {
-      number: '03',
-      title: 'Freshly Packed',
-      description:
-        'Sealed right after preparation so the crunch, texture, and aroma stay locked in longer.',
-      dotColor: '#18b4a5',
-    },
-    {
-      number: '04',
-      title: 'Bold Craft',
-      description:
-        'Traditional inspiration paired with modern kitchen hygiene and thoughtful flavour tweaks.',
-      dotColor: '#223976',
-    },
-    {
-      number: '05',
-      title: 'Made to Share',
-      description:
-        'Everyday favourites designed to elevate tea times, gifting hampers, and family moments.',
-      dotColor: '#f97316',
-    },
-  ] satisfies PromiseItem[],
-
-  reelsHeading: {
-    eyebrow: 'HIGHLIGHTS & REELS',
-    headline: 'Watch the craft up close.',
-    subtitle:
-      'Sample video cards — link your Instagram Reels or YouTube Shorts right here whenever they go live.',
-  },
-
-  reels: [
-    {
-      id: 'reel-1',
-      title: 'Golden Crunch Drop',
-      caption: 'Fresh batch straight off the line — crispy, warm & ready to pack.',
-      duration: '0:24',
-      image: bananaChipsImg,
-      url: 'https://instagram.com/',
-    },
-    {
-      id: 'reel-2',
-      title: 'Inside the Roast',
-      caption: 'Whole cashews tossed in aromatic house-blended masala.',
-      duration: '0:19',
-      image: masalaCashewsImg,
-      url: 'https://instagram.com/',
-    },
-    {
-      id: 'reel-3',
-      title: 'Tea-Time Pairing',
-      caption: 'Butter Murukku + hot chai — the undefeated evening combo.',
-      duration: '0:31',
-      image: butterMurukkuImg,
-      url: 'https://instagram.com/',
-    },
-  ] satisfies ReelItem[],
-
-  reviewsHeading: {
-    eyebrow: 'WORD OF MOUTH',
-    headline: 'What food lovers say about Daimen.',
-  },
-
-  reviews: [
-    {
-      id: 'rev-1',
+      id: 't-1',
       name: 'Arun Menon',
-      location: 'Kochi',
-      rating: 5,
+      role: 'Home Buyer',
+      city: 'Kochi',
+      productTried: 'Spicy Banana Chips',
       quote:
-        'Clean crunch and fresh oil aroma right from opening the pack. The Banana Chips vanished in ten minutes!',
-      avatarColor: '#223976',
+        'You can actually smell the freshness the second you open the pack. Thin, golden, and not overly greasy — a rare balance.',
     },
     {
-      id: 'rev-2',
+      id: 't-2',
       name: 'Sneha Nair',
-      location: 'Thrissur',
-      rating: 5,
+      role: 'Café Owner',
+      city: 'Thrissur',
+      productTried: 'Butter Murukku',
       quote:
-        'Butter Murukku actually melts nicely without feeling heavy. Sample text — replace with real customer quotes.',
-      avatarColor: '#e94b4b',
+        'We tested a sample box alongside evening chai and guests kept asking where the murukku came from. Elegant flavour.',
     },
     {
-      id: 'rev-3',
-      name: 'Faisal Rahman',
-      location: 'Kozhikode',
-      rating: 5,
-      quote:
-        'Loved the cracked pepper hit on the Tapioca Chips. Tastes honest and well-balanced, not overly salty.',
-      avatarColor: '#18b4a5',
-    },
-    {
-      id: 'rev-4',
-      name: 'Meera Krishnan',
-      location: 'Palakkad',
-      rating: 5,
-      quote:
-        'Packed neatly and stayed super crisp even after a week. Our family favourite for evening tea.',
-      avatarColor: '#d97706',
-    },
-    {
-      id: 'rev-5',
+      id: 't-3',
       name: 'Rohan Kurian',
-      location: 'Kottayam',
-      rating: 5,
+      role: 'Corporate Gifting',
+      city: 'Kottayam',
+      productTried: 'Roasted Masala Cashews',
       quote:
-        'The Roasted Masala Cashews feel genuinely premium — great for gifting and house parties.',
-      avatarColor: '#4f46e5',
+        'The masala cashews look and taste genuinely upscale — ideal for festive client hampers and family visits.',
     },
     {
-      id: 'rev-6',
-      name: 'Divya Pillai',
-      location: 'Thiruvananthapuram',
-      rating: 5,
+      id: 't-4',
+      name: 'Meera Krishnan',
+      role: 'Tea Lover',
+      city: 'Palakkad',
+      productTried: 'Classic Achappam',
       quote:
-        'Crisp Achappam and nostalgic Mixture flavours. Excited to see what Daimen launches next!',
-      avatarColor: '#059669',
+        'Delicate crunch with just enough sweetness. Feels nostalgic yet noticeably cleaner than typical store packs.',
     },
-    {
-      id: 'rev-7',
-      name: 'Nithin Jose',
-      location: 'Kannur',
-      rating: 5,
-      quote:
-        'Fresh garlic aroma on the Pakkavada and zero artificial aftertaste. Definitely reordering.',
-      avatarColor: '#223976',
-    },
-    {
-      id: 'rev-8',
-      name: 'Ananya Varma',
-      location: 'Coimbatore',
-      rating: 5,
-      quote:
-        'Every pack looks thoughtful and tastes homemade. Really impressed with the consistency.',
-      avatarColor: '#e94b4b',
-    },
-    {
-      id: 'rev-9',
-      name: 'Sajeev Kumar',
-      location: 'Ernakulam',
-      rating: 5,
-      quote:
-        'Simple, honest snacks done properly. The Jaggery Banana Bites hit just the right sweet note.',
-      avatarColor: '#18b4a5',
-    },
-  ] satisfies ReviewItem[],
+  ] satisfies TestimonialItem[],
 
-  storeLocator: {
-    eyebrow: 'STORE LOCATOR',
-    headlineBefore: 'Find Daimen',
-    headlineAccent: 'near you.',
-    description:
-      'Sample coverage list — update these cities, shop counts, and stockist details once your distribution network is ready.',
-    internationalBadges: [
-      { code: 'IN', label: 'India' },
-      { code: 'AE', label: 'UAE (Soon)' },
-    ],
-    stats: [
-      { value: '120+', label: 'SAMPLE SHOPS' },
-      { value: '8', label: 'KERALA DISTRICTS' },
-      { value: '3', label: 'NEIGHBOUR CITIES' },
-    ],
-    cities: [
-      { name: 'Ernakulam (Kochi)', shops: '30+ shops', region: 'kerala' },
-      { name: 'Kozhikode', shops: '22+ shops', region: 'kerala' },
-      { name: 'Thrissur', shops: '18+ shops', region: 'kerala' },
-      { name: 'Palakkad', shops: '16+ shops', region: 'kerala' },
-      { name: 'Thiruvananthapuram', shops: '14+ shops', region: 'kerala' },
-      { name: 'Kottayam', shops: '9+ shops', region: 'kerala' },
-      { name: 'Kannur', shops: '7+ shops', region: 'kerala' },
-      { name: 'Malappuram', shops: '6+ shops', region: 'kerala' },
-      { name: 'Coimbatore', shops: '12+ shops', region: 'neighbour' },
-      { name: 'Mangaluru', shops: '8+ shops', region: 'neighbour' },
-      { name: 'Bengaluru', shops: '10+ shops', region: 'neighbour' },
-      { name: 'Dubai', shops: 'Coming soon', region: 'international' },
-      { name: 'Sharjah', shops: 'Coming soon', region: 'international' },
-    ] satisfies CityEntry[],
-  },
-
-  contact: {
-    headline: 'Craving something rare?',
-    description:
-      'Reach out for retail partnerships, bulk orders, gifting boxes, or general enquiries — our team is just a message away.',
-    ctaLabel: 'Talk to our team',
-    cards: [
-      {
-        badge: 'Brand',
-        title: 'Daimen Foods',
-        subtitle: 'Crafted to Be Rare. A Taste Worth Discovering.',
-        email: 'hello@daimenfoods.com',
-        phone: '+91 98000 00000',
-        website: 'daimenfoods.com',
-      },
-      {
-        badge: 'Enquiries',
-        title: 'Wholesale & Gifting',
-        subtitle: 'Supermarkets, cafés, events & custom hampers.',
-        email: 'sales@daimenfoods.com',
-        phone: '+91 98000 00001',
-        location: 'Kerala, India (Sample Address)',
-      },
-      {
-        badge: 'Distribution',
-        title: 'Partner With Us',
-        subtitle: 'Interested in stocking Daimen in your city?',
-        email: 'partners@daimenfoods.com',
-        phone: '+91 98000 00002',
-        location: 'Pan-India & Export Enquiries',
-      },
-    ],
-  },
+  stockists: [
+    { city: 'Ernakulam / Kochi', region: 'Kerala', status: 'Available', outlets: '30+ partner stores' },
+    { city: 'Kozhikode', region: 'Kerala', status: 'Available', outlets: '22+ partner stores' },
+    { city: 'Thrissur', region: 'Kerala', status: 'Available', outlets: '18+ partner stores' },
+    { city: 'Palakkad', region: 'Kerala', status: 'Available', outlets: '16+ partner stores' },
+    { city: 'Thiruvananthapuram', region: 'Kerala', status: 'Available', outlets: '14+ partner stores' },
+    { city: 'Kottayam', region: 'Kerala', status: 'Available', outlets: '9+ partner stores' },
+    { city: 'Coimbatore', region: 'South India', status: 'Available', outlets: '12+ partner stores' },
+    { city: 'Bengaluru', region: 'South India', status: 'Growing', outlets: '10+ partner stores' },
+    { city: 'Dubai & Sharjah', region: 'Coming Soon', status: 'Launching', outlets: 'Export enquiries open' },
+  ] satisfies StockistEntry[],
 }
