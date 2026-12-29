@@ -1,5 +1,5 @@
 import { Sparkles } from 'lucide-react'
-import daimenLogo from '../assets/daimen-logo.png'
+import daimenLogo from '../assets/daimen-logo.jpg'
 import { siteData } from '../data/siteData'
 
 export function AboutSection() {
@@ -8,7 +8,7 @@ export function AboutSection() {
   return (
     <section id="about" className="bg-blue-deep text-white py-20 sm:py-24">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.98fr_1.02fr] gap-10 lg:gap-12 items-center">
           {/* Left Narrative */}
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-yellow-sun text-blue-deep px-4 py-1 text-[12px] font-display font-bold tracking-[1.4px] uppercase ink-border-sm">
@@ -20,10 +20,34 @@ export function AboutSection() {
               {about.headline}
             </h2>
 
-            <div className="mt-5 space-y-4 text-sm sm:text-base text-white/85 leading-relaxed">
-              {about.paragraphs.map((text, idx) => (
-                <p key={idx}>{text}</p>
-              ))}
+            <div className="mt-5 space-y-4 text-sm sm:text-base text-white/88 leading-relaxed">
+              <p>
+                <strong className="text-yellow-sun font-bold">Daimen</strong> is the food products
+                brand of <strong className="text-white font-bold">MERQANTO VENTURES LLP</strong>,
+                headquartered in the lush hills of{' '}
+                <strong className="text-white font-bold">Vythiri, Wayanad, Kerala</strong>, with its
+                operations based in{' '}
+                <strong className="text-white font-bold">Nilambur, Malappuram, Kerala</strong>.
+              </p>
+
+              <p>
+                Rooted in the rich food traditions of Kerala, we believe that everyday food deserves
+                genuine ingredients, hygienic processing, and unforgettable flavours.
+              </p>
+
+              <p>
+                We are beginning our journey with six varieties of traditional Kerala ready-to-eat
+                snacks, crafted to bring authentic local flavours to every home. As we grow, we are
+                steadily expanding our product range to include essential household staples such as
+                carefully sourced rice and pure cooking oils.
+              </p>
+
+              <p>
+                At Daimen, our commitment is simple:{' '}
+                <strong className="text-yellow-sun font-bold">
+                  Authentic Taste, Quality Ingredients, and Trust in Every Bite.
+                </strong>
+              </p>
             </div>
 
             <div className="mt-7 inline-flex items-center gap-4 rounded-2xl bg-white p-3 ink-border shadow-[5px_5px_0_#ffda00]">
@@ -31,7 +55,7 @@ export function AboutSection() {
               <div className="border-l-2 border-blue-deep/15 pl-4 text-blue-deep">
                 <p className="font-display font-bold text-sm leading-tight">{brand.companyLegal}</p>
                 <p className="text-xs font-semibold text-text-muted mt-0.5">
-                  Vythiri, Wayanad, Kerala
+                  Vythiri, Wayanad · Nilambur, Malappuram
                 </p>
               </div>
             </div>

@@ -233,8 +233,10 @@ export const siteData = {
     eyebrow: 'About Daimen',
     headline: 'A Kerala Food Products House Built on Honest Quality.',
     paragraphs: [
-      'Daimen is the flagship food products brand of MERQANTO VENTURES LLP, headquartered in the lush hills of Vythiri, Wayanad, Kerala. We believe everyday food deserves genuine ingredients, clean processing, and unforgettable flavour.',
-      'We are starting our journey with six ready-to-eat traditional Kerala snacks — and we are steadily expanding our kitchen into essential household staples including carefully sourced Rice and pure Cooking Oils.',
+      'Daimen is the food products brand of MERQANTO VENTURES LLP, headquartered in the lush hills of Vythiri, Wayanad, Kerala, with its operations based in Nilambur, Malappuram, Kerala.',
+      'Rooted in the rich food traditions of Kerala, we believe that everyday food deserves genuine ingredients, hygienic processing, and unforgettable flavours.',
+      'We are beginning our journey with six varieties of traditional Kerala ready-to-eat snacks, crafted to bring authentic local flavours to every home. As we grow, we are steadily expanding our product range to include essential household staples such as carefully sourced rice and pure cooking oils.',
+      'At Daimen, our commitment is simple: Authentic Taste, Quality Ingredients, and Trust in Every Bite.',
     ],
     highlights: [
       {

@@ -101,7 +101,7 @@ export function HeroSection() {
           <div className="text-center lg:text-left flex flex-col items-center lg:items-start">
             <span className="inline-flex items-center gap-2 rounded-full bg-white text-blue-deep px-4 py-1.5 text-[12px] sm:text-[13px] font-display font-bold ink-border-sm shadow-[3px_3px_0_#0b1f54]">
               <span className="h-2.5 w-2.5 rounded-full bg-mint" aria-hidden="true" />
-              Kerala Food Products Company • Since Wayanad
+              Kerala Food Products Company
             </span>
 
             <h1 className="mt-6 font-display font-bold text-[clamp(2.55rem,5.2vw,4.45rem)] leading-[1.04] tracking-[-0.5px] text-white">

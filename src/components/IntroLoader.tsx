@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import daimenLogo from '../assets/daimen-logo.png'
+import daimenLogo from '../assets/daimen-logo.jpg'
 import { siteData } from '../data/siteData'
 
 export function IntroLoader() {
