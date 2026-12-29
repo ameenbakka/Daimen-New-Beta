@@ -10,7 +10,7 @@ import { Footer } from './components/Footer'
 
 export function App() {
   return (
-    <div className="min-h-screen w-full bg-ivory text-charcoal">
+    <div className="min-h-screen w-full bg-cream text-ink">
       <Navbar />
       <main>
         <HeroSection />

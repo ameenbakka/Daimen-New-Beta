@@ -8,66 +8,64 @@ export function HeroSection() {
   const murukku = products[0]
   const bananaChips = products[1]
   const repeatedValues = [...valuesRibbon, ...valuesRibbon, ...valuesRibbon]
+  const dotColors = ['bg-mango', 'bg-marigold', 'bg-mint']
 
   return (
-    <section id="top" className="relative bg-ivory subtle-grain overflow-hidden">
-      {/* Subtle warm radial glow behind editorial mosaic */}
-      <div
-        className="pointer-events-none absolute top-0 right-0 h-[620px] w-[620px] rounded-full bg-gold-soft/75 blur-3xl -translate-y-1/4 translate-x-1/4"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-12 left-0 h-[420px] w-[420px] rounded-full bg-cardamom-soft/60 blur-3xl -translate-x-1/3"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+    <section id="top" className="relative bg-cobalt cobalt-rings overflow-hidden border-b-2 border-ink">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-18 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
+          {/* Left Column on Electric Cobalt */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-cardamom-soft px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-cardamom uppercase">
+            <div className="inline-flex items-center gap-2 rounded-full bg-mango text-ink px-4 py-1.5 text-[11px] font-extrabold tracking-[0.16em] uppercase pop-border pop-shadow-sm">
               <Leaf className="h-3.5 w-3.5" />
               {hero.eyebrow}
             </div>
 
-            <h1 className="mt-6 text-[2.75rem] sm:text-6xl xl:text-[4.1rem] font-semibold leading-[1.03] tracking-[-0.025em] text-sapphire">
+            <h1 className="mt-6 text-[2.85rem] sm:text-6xl xl:text-[4.25rem] font-semibold leading-[1.01] tracking-[-0.025em] text-cream">
               {hero.headlineLine1}
               <br />
-              <span className="italic font-normal text-charcoal">{hero.headlineLine2}</span>
+              <span className="italic font-medium text-marigold">
+                {hero.headlineLine2}
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-base sm:text-[17px] leading-relaxed text-muted">
+            <p className="mt-6 max-w-lg text-base sm:text-[17px] leading-relaxed font-medium text-cream/90">
               {hero.description}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#collection"
-                className="inline-flex items-center gap-2 rounded-full bg-sapphire text-ivory px-7 py-3.5 text-sm font-semibold shadow-md transition-all hover:bg-sapphire-deep hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-mango text-ink px-7 py-3.5 text-sm sm:text-[15px] font-extrabold pop-border pop-shadow pop-press"
               >
                 {hero.primaryCta}
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#pairing"
-                className="inline-flex items-center gap-2 rounded-full border border-sapphire/20 bg-white/80 text-sapphire px-6 py-3.5 text-sm font-semibold transition-all hover:border-sapphire/45 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full bg-cream text-ink px-6 py-3.5 text-sm sm:text-[15px] font-bold pop-border pop-shadow-sm pop-press"
               >
                 {hero.secondaryCta}
               </a>
             </div>
 
-            {/* Minimal Proof Row */}
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-sapphire/10 pt-7">
+            {/* Proof Row */}
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-cream/25 pt-7">
               {hero.pillars.map((pillar, idx) => {
                 const Icon = idx === 0 ? Sparkles : idx === 1 ? Leaf : ShieldCheck
+                const badgeBg = idx === 0 ? 'bg-marigold' : idx === 1 ? 'bg-mint' : 'bg-cream'
                 return (
                   <div key={pillar.label} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-soft text-sapphire">
+                    <span
+                      className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink pop-border ${badgeBg}`}
+                    >
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div>
-                      <p className="text-xs font-bold text-sapphire">{pillar.label}</p>
-                      <p className="text-[11px] leading-snug text-muted mt-0.5">{pillar.detail}</p>
+                      <p className="text-xs font-extrabold text-cream">{pillar.label}</p>
+                      <p className="text-[11px] leading-snug font-medium text-cream/80 mt-0.5">
+                        {pillar.detail}
+                      </p>
                     </div>
                   </div>
                 )
@@ -75,23 +73,23 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Asymmetric Editorial Photo Mosaic */}
+          {/* Right Unique Asymmetric 3-Photo Editorial Mosaic */}
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               <div className="grid grid-cols-12 gap-4 items-center">
                 {/* Large Featured Card */}
-                <div className="col-span-7 overflow-hidden rounded-[2rem] bg-white p-2 soft-card">
+                <div className="col-span-7 overflow-hidden rounded-[2rem] bg-cream p-2 pop-border pop-shadow">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-[#f7f4ec]">
                     <img
                       src={cashews.image}
                       alt={cashews.name}
                       className="h-full w-full object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sapphire-deep/92 via-sapphire-deep/55 to-transparent p-5 pt-16">
-                      <p className="text-[10px] font-bold tracking-[0.18em] text-gold uppercase">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/92 via-ink/55 to-transparent p-5 pt-16">
+                      <p className="text-[10px] font-extrabold tracking-[0.18em] text-marigold uppercase">
                         Signature Roast
                       </p>
-                      <p className="font-serif text-lg text-white leading-tight mt-0.5">
+                      <p className="font-serif text-lg text-cream leading-tight mt-0.5">
                         {cashews.name}
                       </p>
                     </div>
@@ -100,14 +98,14 @@ export function HeroSection() {
 
                 {/* Stacked Secondary Cards */}
                 <div className="col-span-5 flex flex-col gap-4 pb-6 sm:pb-12">
-                  <div className="overflow-hidden rounded-[1.6rem] bg-white p-1.5 soft-card">
+                  <div className="overflow-hidden rounded-[1.6rem] bg-cream p-1.5 pop-border pop-shadow-sm">
                     <img
                       src={murukku.image}
                       alt={murukku.name}
                       className="aspect-square w-full rounded-[1.2rem] object-cover bg-[#f7f4ec]"
                     />
                   </div>
-                  <div className="overflow-hidden rounded-[1.6rem] bg-white p-1.5 soft-card">
+                  <div className="overflow-hidden rounded-[1.6rem] bg-cream p-1.5 pop-border pop-shadow-sm">
                     <img
                       src={bananaChips.image}
                       alt={bananaChips.name}
@@ -117,15 +115,12 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Floating Official Daimen Crest — positioned neatly under the right photo stack */}
+              {/* Floating Official Daimen Crest */}
               <div className="hidden sm:block absolute -bottom-10 right-2 lg:-right-3 z-10">
                 <DaimenLogo variant="crest" />
               </div>
 
-              {/* Subtle Golden Wave Ribbon Accent (echoing Daimen logo wave) */}
-              <div
-                className="sm:hidden mt-5 flex justify-center"
-              >
+              <div className="sm:hidden mt-6 flex justify-center">
                 <DaimenLogo variant="crest" />
               </div>
             </div>
@@ -133,10 +128,10 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Elegant Subtle Golden Wave Divider + Calm Tasting Ribbon */}
-      <div className="relative bg-sapphire text-ivory overflow-hidden">
+      {/* Curved Marigold Wave echoing Daimen Logo + Deep Navy Marquee */}
+      <div className="relative bg-ink text-cream overflow-hidden">
         <svg
-          className="block w-full h-5 sm:h-7 text-ivory -mt-px"
+          className="block w-full h-5 sm:h-7 text-cobalt -mt-px"
           viewBox="0 0 1440 56"
           fill="none"
           preserveAspectRatio="none"
@@ -148,8 +143,8 @@ export function HeroSection() {
           />
           <path
             d="M0 44C220 14 460 -2 720 30C980 62 1220 60 1440 24"
-            stroke="#f4be17"
-            strokeWidth="5"
+            stroke="#feca07"
+            strokeWidth="6"
           />
         </svg>
 
@@ -158,10 +153,13 @@ export function HeroSection() {
             {repeatedValues.map((value, idx) => (
               <span
                 key={`${value}-${idx}`}
-                className="inline-flex items-center gap-7 px-7 text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-ivory/90 uppercase whitespace-nowrap"
+                className="inline-flex items-center gap-7 px-7 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] text-cream uppercase whitespace-nowrap"
               >
                 <span>{value}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                <span
+                  className={`h-2 w-2 rounded-full ${dotColors[idx % dotColors.length]}`}
+                  aria-hidden="true"
+                />
               </span>
             ))}
           </div>
