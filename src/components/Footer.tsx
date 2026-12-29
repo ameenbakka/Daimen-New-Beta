@@ -1,123 +1,205 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import daimenLogo from '../assets/daimen-logo.png'
 import { siteData } from '../data/siteData'
-import { DaimenLogo } from './DaimenLogo'
 
-export function Footer() {
-  const { brand, navLinks } = siteData
-  const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
-    brand.whatsappGreeting,
+interface FooterProps {
+  onNotify: (msg: string) => void
+}
+
+export function Footer({ onNotify }: FooterProps) {
+  const { brand } = siteData
+  const [email, setEmail] = useState('')
+  const whatsappUrl = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
+    'Hi Daimen! I would like to know more about your snacks.',
   )}`
 
-  return (
-    <footer className="relative z-0 bg-ink text-cream">
-      {/* Vibrant Cobalt → Mango → Mint Accent Bar */}
-      <div className="h-2 w-full bg-gradient-to-r from-cobalt via-mango to-mint" />
+  const handleJoin = (e: FormEvent) => {
+    e.preventDefault()
+    if (!email.trim()) return
+    onNotify(`Subscribed ${email} for fresh snack drops!`)
+    setEmail('')
+  }
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-cream/15">
+  return (
+    <footer id="contact" className="relative bg-blue-royal text-white overflow-hidden">
+      {/* Top Wave Transition into Footer */}
+      <svg
+        className="block w-full h-10 sm:h-14 -mt-px bg-cream"
+        viewBox="0 0 1440 80"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 32C240 76 480 6 720 40C960 74 1200 10 1440 32V80H0V32Z"
+          fill="#143A8F"
+        />
+      </svg>
+
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6 pt-12 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr_1.1fr] gap-10">
           {/* Brand Column */}
-          <div className="md:col-span-4">
-            <DaimenLogo variant="footer" />
-            <p className="mt-5 font-serif text-xl text-cream leading-snug max-w-xs">
-              {brand.tagline}
+          <div>
+            <div className="inline-flex rounded-2xl bg-white p-2.5 ink-border-sm shadow-[4px_4px_0_#0b1f54]">
+              <img src={daimenLogo} alt="Daimen" className="h-12 w-auto object-contain" />
+            </div>
+
+            <p className="mt-5 text-sm sm:text-base text-white/90 max-w-sm leading-relaxed">
+              {brand.tagline} Traditional Kerala snacks reimagined with joyful crunch and honest
+              ingredients.
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-cream/65 max-w-xs">
-              Sample preview website built for {brand.fullName}. Swap placeholder details anytime in{' '}
-              <code className="text-marigold">src/data/siteData.ts</code>.
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href={brand.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Daimen on Instagram"
+                title="Instagram"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-blue-deep bg-white/15 text-white shadow-[3px_3px_0_#0b1f54] transition-all hover:bg-yellow-sun hover:text-blue-deep hover:-translate-y-0.5"
+              >
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href={brand.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Daimen on Facebook"
+                title="Facebook"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-blue-deep bg-white/15 text-white shadow-[3px_3px_0_#0b1f54] transition-all hover:bg-yellow-sun hover:text-blue-deep hover:-translate-y-0.5"
+              >
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                </svg>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with Daimen on WhatsApp"
+                title="WhatsApp"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-blue-deep bg-mint text-white shadow-[3px_3px_0_#0b1f54] transition-all hover:brightness-110 hover:-translate-y-0.5"
+              >
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.07c-.24.67-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.69-.17 1.36Z" />
+                </svg>
+              </a>
+            </div>
+
+            <p className="mt-5 text-xs font-display font-bold text-yellow-sun">
+              {brand.certLine}
             </p>
           </div>
 
-          {/* Navigation Column */}
-          <div className="md:col-span-3">
-            <h4 className="text-[11px] font-extrabold tracking-[0.2em] text-marigold uppercase">
-              Explore
-            </h4>
-            <ul className="mt-4 space-y-2.5 text-sm font-semibold text-cream/80">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="hover:text-mango transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-display font-bold text-lg text-yellow-sun">Quick Links</h4>
+            <ul className="mt-4 space-y-2.5 text-sm font-semibold text-white/90">
+              <li>
+                <a href="#snacks" className="hover:text-yellow-sun transition">
+                  All Products
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="hover:text-yellow-sun transition">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#process" className="hover:text-yellow-sun transition">
+                  Our Process
+                </a>
+              </li>
+              <li>
+                <a href="#vibes" className="hover:text-yellow-sun transition">
+                  Mood Picker
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Contact Column */}
-          <div className="md:col-span-5">
-            <h4 className="text-[11px] font-extrabold tracking-[0.2em] text-marigold uppercase">
-              Reach Us
+          {/* Contact & Wholesale */}
+          <div>
+            <h4 className="font-display font-bold text-lg text-yellow-sun">
+              Contact &amp; Wholesale
             </h4>
-            <div className="mt-4 space-y-3 text-sm font-medium text-cream/85">
-              <a
-                href={`mailto:${brand.email}`}
-                className="flex items-center gap-2.5 hover:text-mango transition-colors"
-              >
-                <Mail className="h-4 w-4 text-mint shrink-0" />
-                {brand.email}
-              </a>
-              <a
-                href={`tel:${brand.phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-2.5 hover:text-mango transition-colors"
-              >
-                <Phone className="h-4 w-4 text-mint shrink-0" />
-                {brand.phone}
-              </a>
-              <div className="flex items-center gap-2.5 text-cream/75">
-                <MapPin className="h-4 w-4 text-mint shrink-0" />
-                <span>{brand.location}</span>
-              </div>
-              <a
-                href={brand.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 pt-1 text-xs font-extrabold text-marigold hover:underline"
-              >
-                View location on Google Maps
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+            <div className="mt-4 space-y-2 text-sm text-white/90">
+              <p className="font-display font-bold tracking-wide">{brand.companyLegal}</p>
+              <p>🧾 GSTIN: {brand.gstin}</p>
+              <p>📍 {brand.address}</p>
+              <p>
+                📞{' '}
+                <a
+                  href={`tel:${brand.phoneDisplay.replace(/\s+/g, '')}`}
+                  className="hover:text-yellow-sun transition"
+                >
+                  {brand.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                ✉️{' '}
+                <a href={`mailto:${brand.email}`} className="hover:text-yellow-sun transition">
+                  {brand.email}
+                </a>
+              </p>
             </div>
+
+            {/* Inline Newsletter Form */}
+            <form onSubmit={handleJoin} className="mt-5 flex items-center gap-2">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Get new snack drops..."
+                aria-label="Email for snack drops"
+                className="flex-1 min-w-0 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-text-dark ink-border-sm focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-yellow-sun text-blue-deep px-5 py-2.5 text-sm font-display font-bold ink-border-sm shadow-[3px_3px_0_#0b1f54] hover:bg-coral hover:text-white transition cursor-pointer"
+              >
+                Join
+              </button>
+            </form>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-40">
-          <p className="text-xs font-medium text-cream/65">
-            © {new Date().getFullYear()} {brand.fullName}. All rights reserved.
+        {/* Giant Outlined Wordmark */}
+        <div className="mt-10 text-center overflow-hidden">
+          <p className="wordmark-stroke" aria-hidden="true">
+            DAIMEN
           </p>
-
-          <div className="flex items-center gap-4 text-xs font-bold text-cream/80">
-            <a
-              href={brand.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mango transition-colors"
-            >
-              Instagram
-            </a>
-            <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden="true" />
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-mango transition-colors"
-            >
-              WhatsApp
-            </a>
-          </div>
         </div>
       </div>
 
-      {/* Crisp Floating WhatsApp Pill in Fresh Mint */}
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Daimen on WhatsApp"
-        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[60] inline-flex items-center gap-2 rounded-full bg-mint text-ink p-3 sm:px-5 sm:py-3 text-sm font-extrabold pop-border pop-shadow pop-press"
-      >
-        <MessageCircle className="h-5 w-5 fill-white text-ink" />
-        <span className="hidden sm:inline">Chat with us</span>
-      </a>
+      {/* Bottom Copyright Strip */}
+      <div className="bg-blue-deep py-4 px-4 text-center text-xs font-semibold text-white/80">
+        © {new Date().getFullYear()} {brand.companyLegal} · All rights reserved
+      </div>
     </footer>
   )
 }
