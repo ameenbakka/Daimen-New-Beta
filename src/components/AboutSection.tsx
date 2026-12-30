@@ -31,22 +31,15 @@ export function AboutSection() {
               </p>
 
               <p>
-                Rooted in the rich food traditions of Kerala, we believe that everyday food deserves
-                genuine ingredients, hygienic processing, and unforgettable flavours.
+                Inspired by Kerala&apos;s rich culinary heritage and natural food traditions, Daimen
+                is committed to sourcing and delivering authentic food products that meet modern
+                household expectations.
               </p>
 
               <p>
-                We are beginning our journey with six varieties of traditional Kerala ready-to-eat
-                snacks, crafted to bring authentic local flavours to every home. As we grow, we are
-                steadily expanding our product range to include essential household staples such as
-                carefully sourced rice and pure cooking oils.
-              </p>
-
-              <p>
-                At Daimen, our commitment is simple:{' '}
-                <strong className="text-yellow-sun font-bold">
-                  Authentic Taste, Quality Ingredients, and Trust in Every Bite.
-                </strong>
+                Our product range includes traditional Kerala snacks, carefully selected rice
+                varieties, and quality cooking oils. Each product reflects our commitment to genuine
+                ingredients, hygienic processing, premium packaging, and consistent quality.
               </p>
             </div>
 

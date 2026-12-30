@@ -45,8 +45,16 @@ export function Footer({ onNotify }: FooterProps) {
             </div>
 
             <p className="mt-5 text-sm sm:text-base text-white/90 max-w-sm leading-relaxed">
-              {brand.tagline} Traditional Kerala snacks reimagined with joyful crunch and honest
-              ingredients.
+              <strong className="block font-display font-semibold text-white">
+                Crafted to Be Rare.
+              </strong>
+              <strong className="block font-display font-semibold text-yellow-sun">
+                A Taste Worth Discovering.
+              </strong>
+              <span className="mt-2 block text-white/85">
+                Authentic Kerala food heritage, thoughtfully brought to life with natural goodness,
+                honest ingredients, and timeless flavours.
+              </span>
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">

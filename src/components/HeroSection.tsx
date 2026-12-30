@@ -143,7 +143,7 @@ export function HeroSection() {
             {/* 3 Pastel Mini-Chips */}
             <div className="mt-7 flex flex-wrap justify-center lg:justify-start gap-2.5 text-xs sm:text-[13px] font-display font-bold text-blue-deep">
               <span className="rounded-full bg-[#c8f7e4] px-3.5 py-1.5 ink-border-sm">
-                🌿 100% Real Grains
+                🎨 No Artificial Colours
               </span>
               <span className="rounded-full bg-[#ffe0d6] px-3.5 py-1.5 ink-border-sm">
                 🚫 Zero Maida

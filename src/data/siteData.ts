@@ -192,40 +192,40 @@ export const siteData = {
   ] satisfies SnackItem[],
 
   stats: [
-    { value: '6', label: 'Ready-to-Eat Products' },
-    { value: '100%', label: 'Real Kerala Ingredients' },
+    { value: '7+', label: 'Signature Snacks' },
+    { value: '100%', label: 'Real Kerala Grains' },
     { value: '0%', label: 'Maida & Preservatives' },
-    { value: 'Soon', label: 'Rice & Oils Range' },
+    { value: 'Fresh', label: 'Small-Batch Sealed' },
   ],
 
   bentoCards: [
     {
       title: 'Real Grains, Zero Maida',
-      description: 'Clean rice flour, gram flour, and whole produce chosen for honest crunch.',
+      description:
+        'Honest rice flour, gram flour, and hand-picked Kerala Nendran bananas — no sneaky fillers.',
       bgClass: 'bg-[#dbeafe]',
-      badgeBg: 'bg-[#143a8f] text-white',
-      icon: 'grain',
+      icon: 'leaf',
     },
     {
-      title: 'Small-Batch Freshness',
-      description: 'Prepared carefully in fresh runs so every pack tastes right out of the pan.',
+      title: 'Small-Batch Crunch',
+      description:
+        'Slow-crafted to lock in airy crispness and rich aroma until the very last chip in the bag.',
       bgClass: 'bg-[#ffe0d6]',
-      badgeBg: 'bg-[#ff5a36] text-white',
-      icon: 'flame',
+      icon: 'star',
     },
     {
       title: 'Zero Preservatives',
-      description: 'No artificial colours or shortcuts — sealed cleanly for natural aroma.',
+      description:
+        'No artificial colours or harsh additives. Sealed tight in our vibrant stay-fresh pouches.',
       bgClass: 'bg-[#c8f7e4]',
-      badgeBg: 'bg-[#00b87a] text-white',
-      icon: 'shield',
+      icon: 'check',
     },
     {
-      title: 'Expanding Pantry Range',
-      description: 'Starting with authentic snacks and growing soon into wholesome Rice & Oils.',
+      title: 'Proudly Keralam',
+      description:
+        'Inspired by backwaters, festivals, and childhood bakery jars — reimagined with bold colour.',
       bgClass: 'bg-white',
-      badgeBg: 'bg-[#ffda00] text-[#0b1f54]',
-      icon: 'heart',
+      icon: 'boat',
     },
   ],
 
@@ -234,9 +234,8 @@ export const siteData = {
     headline: 'A Kerala Food Products House Built on Honest Quality.',
     paragraphs: [
       'Daimen is the food products brand of MERQANTO VENTURES LLP, headquartered in the lush hills of Vythiri, Wayanad, Kerala, with its operations based in Nilambur, Malappuram, Kerala.',
-      'Rooted in the rich food traditions of Kerala, we believe that everyday food deserves genuine ingredients, hygienic processing, and unforgettable flavours.',
-      'We are beginning our journey with six varieties of traditional Kerala ready-to-eat snacks, crafted to bring authentic local flavours to every home. As we grow, we are steadily expanding our product range to include essential household staples such as carefully sourced rice and pure cooking oils.',
-      'At Daimen, our commitment is simple: Authentic Taste, Quality Ingredients, and Trust in Every Bite.',
+      "Inspired by Kerala's rich culinary heritage and natural food traditions, Daimen is committed to sourcing and delivering authentic food products that meet modern household expectations.",
+      'Our product range includes traditional Kerala snacks, carefully selected rice varieties, and quality cooking oils. Each product reflects our commitment to genuine ingredients, hygienic processing, premium packaging, and consistent quality.',
     ],
     highlights: [
       {
@@ -267,43 +266,43 @@ export const siteData = {
     {
       step: '01',
       title: 'Carefully Sourced',
-      description: 'Hand-picked plantains, whole spices, grains, and farm produce from trusted sources.',
+      description:
+        'Sun-ripened Nendran bananas, quality rice, pulses, and fragrant curry leaves picked fresh from trusted farms.',
       bg: '#fff3a3',
-      iconBg: '#ffda00',
       icon: 'leaf',
     },
     {
       step: '02',
       title: 'Ground & Sliced',
-      description: 'Freshly milled flours and uniform slicing for consistent quality every batch.',
+      description:
+        'Clean hygienic preparation — stone-ground flour for murukku spirals and wafer-thin slicing for chips.',
       bg: '#d6f4ff',
-      iconBg: '#25c2ff',
-      icon: 'layers',
+      icon: 'mill',
     },
     {
       step: '03',
-      title: 'Small-Batch Crafted',
-      description: 'Cooked and seasoned at watched temperatures for crisp, golden flavour.',
+      title: 'Small-Batch Fry',
+      description:
+        'Cooked in fresh batches and tossed while warm with signature house-blended Kerala spices for bold flavour.',
       bg: '#ffe0d6',
-      iconBg: '#ff5a36',
       icon: 'flame',
     },
     {
       step: '04',
       title: 'Stay-Fresh Seal',
-      description: 'Cooled and packed swiftly so natural aroma and freshness stay locked in.',
+      description:
+        'Immediately sealed inside moisture-lock Daimen pouches so every crunch sounds crisp till the last bite.',
       bg: '#c8f7e4',
-      iconBg: '#00b87a',
-      icon: 'package',
+      icon: 'pouch',
     },
   ],
 
   certifications: [
-    'FSSAI Certified',
-    'MSME Registered',
-    'DGFT Registered',
-    '100% Vegetarian',
-    'Product of India 🇮🇳',
+    { label: 'FSSAI Certified', dot: '#16a34a' },
+    { label: 'MSME Registered', dot: '#143a8f' },
+    { label: 'DGFT Registered', dot: '#ffda00' },
+    { label: '100% Vegetarian', dot: '#00b87a' },
+    { label: 'Product of India 🇮🇳', dot: '#ff5a36' },
   ],
 
   moods: [
