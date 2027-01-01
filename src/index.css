@@ -274,7 +274,7 @@
 }
 
 .mini-intro-logo {
-  width: min(290px, 72vw);
+  width: min(350px, 80vw);
   height: auto;
   display: block;
   filter: drop-shadow(0 12px 24px rgba(11, 31, 84, 0.38));
@@ -282,7 +282,7 @@
 }
 
 .mini-intro-bar {
-  width: min(190px, 52vw);
+  width: min(220px, 56vw);
   height: 5px;
   border-radius: 999px;
   background: rgba(20, 58, 143, 0.14);

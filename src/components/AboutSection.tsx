@@ -1,5 +1,5 @@
 import { Sparkles } from 'lucide-react'
-import daimenLogo from '../assets/daimen-logo.jpg'
+import daimenLogo from '../assets/daimen-logo.png'
 import { siteData } from '../data/siteData'
 
 export function AboutSection() {

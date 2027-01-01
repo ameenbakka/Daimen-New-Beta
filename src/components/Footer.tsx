@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import daimenLogo from '../assets/daimen-logo.jpg'
+import daimenLogo from '../assets/daimen-logo.png'
 import { siteData } from '../data/siteData'
 
 interface FooterProps {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import daimenFlagLogo from '../assets/daimen-flag-seamless.png'
+import daimenFlagLogo from '../assets/daimen-preloader-flag.svg'
 
 export function IntroLoader() {
   const [phase, setPhase] = useState<'visible' | 'leaving' | 'done'>('visible')

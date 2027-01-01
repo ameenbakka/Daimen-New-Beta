@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, MessageSquare, X } from 'lucide-react'
-import daimenLogo from '../assets/daimen-logo.jpg'
+import daimenLogo from '../assets/daimen-logo.png'
 import { siteData } from '../data/siteData'
 
 export function Navbar() {
