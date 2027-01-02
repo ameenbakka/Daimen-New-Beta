@@ -1,0 +1,26 @@
+{
+  "name": "Daimen — Kerala Food Products",
+  "short_name": "Daimen",
+  "description": "Crafted to Be Rare. A Taste Worth Discovering. Traditional Kerala ready-to-eat snacks, rice varieties, and pure cooking oils by MERQANTO VENTURES LLP.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#143a8f",
+  "theme_color": "#143a8f",
+  "icons": [
+    {
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

@@ -74,7 +74,7 @@ export function SnackModal({ snack, onClose }: SnackModalProps) {
           >
             <img
               src={snack.image}
-              alt={snack.name}
+              alt={`Daimen ${snack.name} Kerala snack pack`}
               className="aspect-square w-full max-w-[300px] rounded-[22px] bg-[#e9eaee] p-1.5 object-contain ink-border shadow-[5px_5px_0_#0b1f54]"
             />
           </div>

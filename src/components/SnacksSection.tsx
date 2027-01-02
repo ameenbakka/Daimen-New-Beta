@@ -117,7 +117,7 @@ export function SnacksSection() {
                 >
                   <img
                     src={snack.image}
-                    alt={snack.name}
+                    alt={`Daimen ${snack.name} Kerala snack pouch`}
                     className="h-full w-full object-contain rounded-[14px] transition-transform duration-300 hover:scale-[1.04]"
                     loading="lazy"
                   />

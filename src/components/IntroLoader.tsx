@@ -40,6 +40,7 @@ export function IntroLoader() {
     <div
       id="mini-intro"
       aria-label="Welcome to Daimen"
+      aria-hidden={phase === 'leaving'}
       onClick={handleDismiss}
       className={`mini-intro ${phase === 'leaving' ? 'is-leaving' : ''}`}
     >

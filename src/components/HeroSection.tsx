@@ -105,6 +105,7 @@ export function HeroSection() {
             </span>
 
             <h1 className="mt-6 font-display font-bold text-[clamp(2.55rem,5.2vw,4.45rem)] leading-[1.04] tracking-[-0.5px] text-white">
+              <span className="sr-only">Daimen — </span>
               Honest Kerala
               <br />
               <span className="inline-block -rotate-2 rounded-2xl bg-yellow-sun text-blue-deep px-4 py-1 my-1.5 border-[3.5px] border-blue-deep shadow-[5px_5px_0_#0b1f54]">
@@ -210,7 +211,7 @@ export function HeroSection() {
                       >
                         <img
                           src={entry.snack.image}
-                          alt={entry.snack.name}
+                          alt={`Daimen ${entry.snack.name} Kerala traditional food product pack`}
                           className="h-full w-full object-contain rounded-[14px] transition-transform duration-500 hover:scale-[1.03]"
                         />
                       </div>
